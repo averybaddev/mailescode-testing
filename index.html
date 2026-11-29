@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C Pointers — Interactive Guide</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+<body>
+    <!-- Animated background particles -->
+    <div class="bg-particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">C Pointers Lab</span>
+            </div>
+            <nav class="nav-tabs">
+                <button class="tab-btn active" data-tab="pointers" onclick="switchTab('pointers')">
+                    <span class="tab-icon">📌</span> C Pointers
+                </button>
+                <button class="tab-btn" data-tab="memory" onclick="switchTab('memory')">
+                    <span class="tab-icon">🧠</span> malloc & free
+                </button>
+                <button class="tab-btn" data-tab="cheatsheet" onclick="switchTab('cheatsheet')">
+                    <span class="tab-icon">📋</span> Cheatsheet
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Tab: C Pointers -->
+    <main id="tab-pointers" class="tab-content active">
+        <section class="hero">
+            <div class="hero-inner">
+                <h1 class="hero-title">Understanding <span class="highlight">Pointers</span></h1>
+                <p class="hero-subtitle">The backbone of C programming — learn how pointers manipulate memory with visual diagrams.</p>
+                <div class="hero-badge">Interactive Guide</div>
+            </div>
+        </section>
+
+        <!-- What is a Pointer -->
+        <section class="content-section">
+            <div class="section-header">
+                <span class="section-number">01</span>
+                <h2>What is a Pointer?</h2>
+            </div>
+            <div class="content-block">
+                <p class="body-text">A <strong>pointer</strong> is a variable that stores the <em>memory address</em> of another variable. Instead of holding a value like <code>int</code> or <code>char</code>, it holds the location in memory where that value lives.</p>
+
+                <div class="diagram-card">
+                    <h3>Memory Layout</h3>
+                    <div class="diagram">
+                        <svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Memory cells -->
+                            <rect class="memory-cell" x="40" y="40" width="100" height="80" rx="8"/>
+                            <text x="90" y="65" text-anchor="middle" font-family="JetBrains Mono" font-size="12" fill="#7c8594">0x4000</text>
+                            <text x="90" y="110" text-anchor="middle" font-family="JetBrains Mono" font-size="16" font-weight="bold" fill="#7dd3fc">42</text>
+                            
+                            <rect class="memory-cell" x="200" y="40" width="100" height="80" rx="8"/>
+                            <text x="250" y="65" text-anchor="middle" font-family="JetBrains Mono" font-size="12" fill="#7c8594">0x4008</text>
+                            <text x="250" y="110" text-anchor="middle" font-family="JetBrains Mono" font-size="16" font-weight="bold" fill="#fbbf24">0x4000</text>
+                            
+                            <rect class="memory-cell" x="360" y="40" width="100" height="80" rx="8"/>
+                            <text x="410" y="65" text-anchor="middle" font-family="JetBrains Mono" font-size="12" fill="#7c8594">0x4010</text>
+                            <text x="410" y="110" text-anchor="middle" font-family="JetBrains Mono" font-size="16" font-weight="bold" fill="#a78bfa">true</text>
+                            
+                            <!-- Arrow from pointer to data -->
+                            <defs>
+                                <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                                    <polygon points="0 0, 10 3.5, 0 7" fill="#f472b6"/>
+                                </marker>
+                            </defs>
+                            <line x1="250" y1="125" x2="90" y2="130" stroke="#f472b6" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#arrowhead)">
+                                <animate attributeName="stroke-dashoffset" from="0" to="-20" dur="1s" repeatCount="indefinite"/>
+                            </line>
+                            
+                            <!-- Labels -->
+                            <text x="90" y="160" text-anchor="middle" font-family="Inter" font-size="13" fill="#a78bfa" font-weight="600">int x = 42;</text>
+                            <text x="250" y="160" text-anchor="middle" font-family="Inter" font-size="13" fill="#fbbf24" font-weight="600">int *p = &amp;x;</text>
+                            <text x="410" y="160" text-anchor="middle" font-family="Inter" font-size="13" fill="#7dd3fc" font-weight="600">bool b = 1;</text>
+                            
+                            <!-- Pointer arrow label -->
+                            <text x="165" y="140" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#f472b6">points →</text>
+                            
+                            <!-- Code snippet -->
+                            <rect class="code-card" x="40" y="200" width="520" height="70" rx="8"/>
+                            <text x="60" y="225" font-family="JetBrains Mono" font-size="12" fill="#c9d1d9">int x = 42;</text>
+                            <text x="60" y="245" font-family="JetBrains Mono" font-size="12" fill="#c9d1d9">int *p = &amp;x;  // p stores address of x</text>
+                            <text x="60" y="265" font-family="JetBrains Mono" font-size="12" fill="#7c8594">printf("%p", p);  // prints: 0x4000</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="info-box warning">
+                    <span class="info-icon">⚠️</span>
+                    <div>
+                        <strong>Dereferencing</strong> means accessing the value <em>at</em> the address a pointer holds. Use <code>*</code> to dereference: <code>*p</code> gives you the value 42.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pointer Operations -->
+        <section class="content-section">
+            <div class="section-header">
+                <span class="section-number">02</span>
+                <h2>Pointer Operations</h2>
+            </div>
+            <div class="content-block">
+                <div class="ops-grid">
+                    <div class="op-card">
+                        <span class="op-symbol">&amp;</span>
+                        <h4>Address-of Operator</h4>
+                        <p>Gets the memory address of a variable.</p>
+                        <div class="code-example">
+                            <pre><code>int x = 10;
+int *p = &amp;x;  // p = 0x7fff...</code></pre>
+                        </div>
+                    </div>
+                    <div class="op-card">
+                        <span class="op-symbol">*</span>
+                        <h4>Dereference Operator</h4>
+                        <p>Accesses the value at the pointer's address.</p>
+                        <div class="code-example">
+                            <pre><code>printf("%d", *p);  // prints 10
+*p = 20;           // x is now 20!</code></pre>
+                        </div>
+                    </div>
+                    <div class="op-card">
+                        <span class="op-symbol">+−</span>
+                        <h4>Pointer Arithmetic</h4>
+                        <p>Move pointer by type-size steps.</p>
+                        <div class="code-example">
+                            <pre><code>int arr[] = {1, 2, 3, 4};
+int *p = arr;
+p++;      // moves 4 bytes (sizeof(int))
+*p = 99;  // arr[1] becomes 99</code></pre>
+                        </div>
+                    </div>
+                    <div class="op-card">
+                        <span class="op-symbol">→</span>
+                        <h4>Struct Access</h4>
+                        <p>Access struct members through a pointer.</p>
+                        <div class="code-example">
+                            <pre><code>struct Person { char *name; int age; };
+struct Person *me = &amp;person;
+printf("%s", me->name);  // uses -> not .</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pointer Types -->
+        <section class="content-section">
+            <div class="section-header">
+                <span class="section-number">03</span>
+                <h2>Pointer Types</h2>
+            </div>
+            <div class="content-block">
+                <div class="types-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Declaration</th>
+                                <th>What it points to</th>
+                                <th>Usage</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>int *p</code></td>
+                                <td>A single int</td>
+                                <td>Modify a variable from another function</td>
+                            </tr>
+                            <tr>
+                                <td><code>int **pp</code></td>
+                                <td>Another pointer (to a pointer)</td>
+                                <td>Double indirection, e.g., 2D arrays</td>
+                            </tr>
+                            <tr>
+                                <td><code>int *arr[N]</code></td>
+                                <td>Array of N int pointers</td>
+                                <td>Array of strings, function pointers</td>
+                            </tr>
+                            <tr>
+                                <td><code>int (*fp)(int)</code></td>
+                                <td>A function returning int</td>
+                                <td>Callbacks, function tables</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- NULL Pointers -->
+        <section class="content-section">
+            <div class="section-header">
+                <span class="section-number">04</span>
+                <h2>NULL Pointers</h2>
+            </div>
+            <div class="content-block">
+                <p class="body-text">A <strong>NULL pointer</strong> is a pointer that doesn't point anywhere. It's the safest value to initialize an uninitialized pointer with.</p>
+                
+                <div class="diagram-card">
+                    <h3>NULL Pointer Visualization</h3>
+                    <div class="diagram">
+                        <svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg">
+                            <rect class="memory-cell" x="40" y="60" width="80" height="80" rx="8"/>
+                            <text x="80" y="85" text-anchor="middle" font-family="JetBrains Mono" font-size="12" fill="#7c8594">0x4000</text>
+                            <text x="80" y="130" text-anchor="middle" font-family="JetBrains Mono" font-size="14" fill="#ef4444" font-weight="bold">NULL</text>
+                            
+                            <text x="80" y="170" text-anchor="middle" font-family="Inter" font-size="13" fill="#a78bfa" font-weight="600">int *p = NULL;</text>
+                            
+                            <rect class="memory-cell" x="250" y="60" width="80" height="80" rx="8"/>
+                            <text x="290" y="85" text-anchor="middle" font-family="JetBrains Mono" font-size="12" fill="#7c8594">0x4008</text>
+                            <text x="290" y="130" text-anchor="middle" font-family="JetBrains Mono" font-size="14" fill="#fbbf24" font-weight="bold">0x4000</text>
+                            
+                            <text x="290" y="170" text-anchor="middle" font-family="Inter" font-size="13" fill="#fbbf24" font-weight="600">int *q = &amp;x;</text>
+                            
+                            <line x1="290" y1="145" x2="80" y2="130" stroke="#ef4444" stroke-width="2" stroke-dasharray="4,4">
+                                <animate attributeName="stroke-dashoffset" from="0" to="-12" dur="1.5s" repeatCount="indefinite"/>
+                            </line>
+                            <text x="180" y="115" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#ef4444">⚠ dangling!</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="info-box danger">
+                    <span class="info-icon">🚫</span>
+                    <div>
+                        <strong>Never dereference NULL!</code> Doing so causes a <em>segmentation fault</em>. Always check: <code>if (p != NULL)</code> before using a pointer.
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Tab: malloc & free -->
+    <main id="tab-memory" class="tab-content">
+        <section class="hero">
+            <div class="hero-inner">
+                <h1 class="hero-title"><span class="highlight">malloc</span> & <span class="highlight">free</span></h1>
+                <p class="hero-subtitle">Dynamic memory management — allocate and release memory at runtime.</p>
+                <div class="hero-badge">Memory Management</div>
+            </div>
+        </section>
+
+        <!-- malloc -->
+        <section class="content-section">
+            <div class="section-header">
+                <span class="section-number">01</span>
+                <h2>malloc() — Allocate</h2>
+            </div>
+            <div class="content-block">
+                <p class="body-text"><code>malloc(n)</code> allocates <code>n</code> bytes of memory on the <strong>heap</strong> and returns a <code>void*</code> pointer to the first byte. The memory is <em>uninitialized</em>.</p>
+
+                <div class="diagram-card">
+                    <h3>Heap Memory Layout</h3>
+                    <div class="diagram">
+                        <svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Stack -->
+                            <rect x="30" y="20" width="200" height="60" rx="8" fill="#1a1f2e"/>
+                            <text x="130" y="45" text-anchor="middle" font-family="Inter" font-size="13" fill="#7dd3fc" font-weight="600">STACK (automatic)</text>
+                            <text x="130" y="65" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#a78bfa">main()</text>
+                            
+                            <!-- Heap -->
+                            <rect x="30" y="100" width="200" height="160" rx="8" fill="#1a1f2e"/>
+                            <text x="130" y="125" text-anchor="middle" font-family="Inter" font-size="13" fill="#fbbf24" font-weight="600">HEAP (dynamic)</text>
+                            
+                            <!-- Allocated block -->
+                            <rect class="memory-cell" x="50" y="140" width="100" height="50" rx="6" stroke="#22c55e" stroke-width="2"/>
+                            <text x="100" y="160" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#22c55e">32 bytes</text>
+                            <text x="100" y="175" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#7c8594">int arr[8]</text>
+                            
+                            <!-- Free block -->
+                            <rect class="memory-cell" x="170" y="140" width="100" height="50" rx="6" stroke="#ef4444" stroke-width="2" stroke-dasharray="4,4"/>
+                            <text x="220" y="165" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#ef4444">FREE</text>
+                            
+                            <!-- Another allocated block -->
+                            <rect class="memory-cell" x="290" y="140" width="80" height="50" rx="6" stroke="#22c55e" stroke-width="2"/>
+                            <text x="330" y="165" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#22c55e">16 bytes</text>
+                            
+                            <!-- Arrow from stack to heap -->
+                            <line x1="130" y1="80" x2="100" y2="135" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,3">
+                                <animate attributeName="stroke-dashoffset" from="0" to="-16" dur="1s" repeatCount="indefinite"/>
+                            </line>
+                            
+                            <!-- Code -->
+                            <rect class="code-card" x="320" y="20" width="260" height="140" rx="8"/>
+                            <text x="340" y="45" font-family="JetBrains Mono" font-size="12" fill="#c9d1d9">int *arr = malloc(8 * sizeof(int));</text>
+                            <text x="340" y="65" font-family="JetBrains Mono" font-size="12" fill="#7c8594">// allocates 32 bytes on the heap</text>
+                            <text x="340" y="85" font-family="JetBrains Mono" font-size="12" fill="#c9d1d9">if (!arr) { perror("malloc"); exit(1); }</text>
+                            <text x="340" y="105" font-family="JetBrains Mono" font-size="12" fill="#c9d1d9">arr[0] = 10;  // use it</text>
+                            <text x="340" y="125" font-family="JetBrains Mono" font-size="12" fill="#7c8594">// ... later ...</text>
+                            <text x="340" y="145" font-family="JetBrains Mono" font-size="12" fill="#ef4444">free(arr);  // release it!</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="info-box warning">
+                    <span class="info-icon">⚠️</span>
+                    <div>
+                        <strong>Always check the return value!</strong> <code>malloc</code> returns <code>NULL</code> if it fails (out of memory). Dereferencing NULL crashes your program.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- calloc -->
+        <section class="content-section">
+            <div class="section-header">
+                <span class="section-number">02</span>
+                <h2>calloc() — Allocate & Zero</h2>
+            </div>
+            <div class="content-block">
+                <p class="body-text"><code>calloc(n, size)</code> allocates <code>n</code> elements of <code>size</code> bytes each, and <strong>initializes all bytes to zero</strong>.</p>
+
+                <div class="comparison-card">
+                    <div class="compare-side">
+                        <h4>malloc(n)</h4>
+                        <p>Fast. Uninitialized memory (garbage values).</p>
+                        <div class="code-example">
+                            <pre><code>int *p = malloc(100 * sizeof(int));
+// p[i] = garbage (undefined)</code></pre>
+                        </div>
+                    </div>
+                    <div class="compare-divider">vs</div>
+                    <div class="compare-side">
+                        <h4>calloc(n, 1)</h4>
+                        <p>Slightly slower. All zeros.</p>
+                        <div class="code-example">
+                            <pre><code>int *p = calloc(100, sizeof(int));
+// p[i] = 0 for all i</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- realloc -->
+        <section class="content-section">
+            <div class="section-header">
+                <span class="section-number">03</span>
+                <h2>realloc() — Resize</h2>
+            </div>
+            <div class="content-block">
+                <p class="body-text"><code>realloc(ptr, new_size)</code> resizes a previously allocated block. It may move the block to a new address.</p>
+
+                <div class="diagram-card">
+                    <h3>Memory Expansion</h3>
+                    <div class="diagram">
+                        <svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Before -->
+                            <text x="80" y="25" text-anchor="middle" font-family="Inter" font-size="12" fill="#7c8594">Before (8 bytes)</text>
+                            <rect class="memory-cell" x="20" y="40" width="120" height="60" rx="6"/>
+                            <text x="80" y="75" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#c9d1d9">int arr[2]</text>
+                            <text x="80" y="90" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#7c8594">0x5000</text>
+                            
+                            <text x="300" y="75" text-anchor="middle" font-family="Inter" font-size="24" fill="#fbbf24">realloc →</text>
+                            
+                            <!-- After -->
+                            <text x="520" y="25" text-anchor="middle" font-family="Inter" font-size="12" fill="#7c8594">After (16 bytes)</text>
+                            <rect class="memory-cell" x="400" y="40" width="240" height="60" rx="6" stroke="#22c55e" stroke-width="2"/>
+                            <text x="520" y="75" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#22c55e">int arr[4]</text>
+                            <text x="520" y="90" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#7c8594">0x6000 (may have moved!)</text>
+                            
+                            <!-- Code -->
+                            <rect class="code-card" x="100" y="130" width="400" height="60" rx="8"/>
+                            <text x="120" y="155" font-family="JetBrains Mono" font-size="12" fill="#c9d1d9">int *arr = malloc(2 * sizeof(int));</text>
+                            <text x="120" y="175" font-family="JetBrains Mono" font-size="12" fill="#c9d1d9">arr = realloc(arr, 4 * sizeof(int));  // expand!</text>
+                            <text x="120" y="185" font-family="JetBrains Mono" font-size="12" fill="#7c8594">// ALWAYS reassign: realloc may return NULL on failure!</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="info-box danger">
+                    <span class="info-icon">🚫</span>
+                    <div>
+                        <strong>Never do</strong> <code>realloc(ptr, size);</code> without assigning the result. If realloc fails, it returns NULL and <em>leaks</em> the original block! Use a temporary variable instead.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- free -->
+        <section class="content-section">
+            <div class="section-header">
+                <span class="section-number">04</span>
+                <h2>free() — Release</h2>
+            </div>
+            <div class="content-block">
+                <p class="body-text"><code>free(ptr)</code> returns the allocated block back to the heap, making it available for future allocations. <strong>After freeing, the pointer becomes a dangling pointer.</strong></p>
+
+                <div class="diagram-card">
+                    <h3>Free Lifecycle</h3>
+                    <div class="diagram">
+                        <svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Step 1 -->
+                            <rect class="memory-cell" x="20" y="20" width="140" height="80" rx="8" stroke="#22c55e" stroke-width="2"/>
+                            <text x="90" y="50" text-anchor="middle" font-family="Inter" font-size="12" fill="#22c55e" font-weight="600">ALLOCATED</text>
+                            <text x="90" y="70" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#c9d1d9">32 bytes</text>
+                            <text x="90" y="85" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#7c8594">malloc(32)</text>
+                            
+                            <!-- Step 2 -->
+                            <rect class="memory-cell" x="220" y="20" width="140" height="80" rx="8" stroke="#ef4444" stroke-width="2" stroke-dasharray="4,4"/>
+                            <text x="290" y="50" text-anchor="middle" font-family="Inter" font-size="12" fill="#ef4444" font-weight="600">FREED</text>
+                            <text x="290" y="70" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#c9d1d9">32 bytes (garbage)</text>
+                            <text x="290" y="85" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#7c8594">free(p)</text>
+                            
+                            <!-- Step 3 -->
+                            <rect class="memory-cell" x="420" y="20" width="140" height="80" rx="8" stroke="#6b7280" stroke-width="1"/>
+                            <text x="490" y="50" text-anchor="middle" font-family="Inter" font-size="12" fill="#6b7280" font-weight="600">AVAILABLE</text>
+                            <text x="490" y="70" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#c9d1d9">32 bytes (reused)</text>
+                            <text x="490" y="85" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#7c8594">malloc() can reuse</text>
+                            
+                            <!-- Arrows -->
+                            <text x="160" y="60" font-size="20" fill="#fbbf24">→</text>
+                            <text x="360" y="60" font-size="20" fill="#fbbf24">→</text>
+                            
+                            <!-- Code -->
+                            <rect class="code-card" x="100" y="130" width="400" height="80" rx="8"/>
+                            <text x="120" y="155" font-family="JetBrains Mono" font-size="12" fill="#c9d1d9">int *p = malloc(32);  // step 1</text>
+                            <text x="120" y="175" font-family="JetBrains Mono" font-size="12" fill="#c9d1d9">free(p);              // step 2: dangling pointer!</text>
+                            <text x="120" y="195" font-family="JetBrains Mono" font-size="12" fill="#7c8594">p = NULL;             // step 3: always nullify after free</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="info-box danger">
+                    <span class="info-icon">🚫</span>
+                    <div>
+                        <strong>Double free</strong> (calling free twice on the same pointer) causes undefined behavior — often a crash. Always set pointers to <code>NULL</code> after freeing: <code>free(p); p = NULL;</code>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Memory Leaks -->
+        <section class="content-section">
+            <div class="section-header">
+                <span class="section-number">05</span>
+                <h2>Memory Leaks</h2>
+            </div>
+            <div class="content-block">
+                <p class="body-text">A <strong>memory leak</strong> occurs when you allocate memory with malloc but never call free. The memory stays reserved forever (or until the program exits).</p>
+
+                <div class="leak-card">
+                    <div class="leak-bad">
+                        <h4>❌ Leak</h4>
+                        <div class="code-example">
+                            <pre><code>void bad() {
+    int *p = malloc(100);
+    p = malloc(100);  // first block lost forever!
+    free(p);          // only frees the second
+}</code></pre>
+                        </div>
+                    </div>
+                    <div class="leak-good">
+                        <h4>✅ Safe</h4>
+                        <div class="code-example">
+                            <pre><code>void good() {
+    int *p = malloc(100);
+    // ... use p ...
+    free(p);
+    p = NULL;  // good practice
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-box warning">
+                    <span class="info-icon">🔍</span>
+                    <div>
+                        <strong>Tools:</strong> <code>valgrind --leak-check=full ./your_program</code> is the gold standard for detecting memory leaks in C.
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Tab: Cheatsheet -->
+    <main id="tab-cheatsheet" class="tab-content">
+        <section class="hero">
+            <div class="hero-inner">
+                <h1 class="hero-title"><span class="highlight">Quick</span> Cheatsheet</h1>
+                <p class="hero-subtitle">All the pointer and memory syntax in one place.</p>
+                <div class="hero-badge">Reference</div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="section-header">
+                <span class="section-number">01</span>
+                <h2>Pointer Declaration</h2>
+            </div>
+            <div class="content-block">
+                <div class="cheat-grid">
+                    <div class="cheat-item">
+                        <code>int *p;</code>
+                        <span>pointer to int</span>
+                    </div>
+                    <div class="cheat-item">
+                        <code>int **pp;</code>
+                        <span>pointer to pointer to int</span>
+                    </div>
+                    <div class="cheat-item">
+                        <code>char *s;</code>
+                        <span>string (char pointer)</span>
+                    </div>
+                    <div class="cheat-item">
+                        <code>int *arr;</code>
+                        <span>pointer to array (aka array itself)</span>
+                    </div>
+                    <div class="cheat-item">
+                        <code>int (*fp)(int);</code>
+                        <span>pointer to function</span>
+                    </div>
+                    <div class="cheat-item">
+                        <code>void *vp;</code>
+                        <span>generic pointer (any type)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="section-header">
+                <span class="section-number">02</span>
+                <h2>Memory Functions</h2>
+            </div>
+            <div class="content-block">
+                <div class="cheat-grid">
+                    <div class="cheat-item">
+                        <code>malloc(n)</code>
+                        <span>Allocate n bytes, uninitialized</span>
+                    </div>
+                    <div class="cheat-item">
+                        <code>calloc(n, size)</code>
+                        <span>Allocate n*size bytes, zeroed</span>
+                    </div>
+                    <div class="cheat-item">
+                        <code>realloc(p, new_size)</code>
+                        <span>Resize block, may move it</span>
+                    </div>
+                    <div class="cheat-item">
+                        <code>free(p)</code>
+                        <span>Release block back to heap</span>
+                    </div>
+                    <div class="cheat-item">
+                        <code>&amp;x</code>
+                        <span>Address-of operator</span>
+                    </div>
+                    <div class="cheat-item">
+                        <code>*p</code>
+                        <span>Dereference (get value at address)</span>
+                    </div>
+                    <div class="cheat-item">
+                        <code>sizeof(int)</code>
+                        <span>Size of type in bytes</span>
+                    </div>
+                    <div class="cheat-item">
+                        <code>NULL</code>
+                        <span>Null pointer constant (0)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="section-header">
+                <span class="section-number">03</span>
+                <h2>Common Patterns</h2>
+            </div>
+            <div class="content-block">
+                <div class="pattern-card">
+                    <h4>Dynamic Array</h4>
+                    <div class="code-example">
+                        <pre><code>int *arr = malloc(n * sizeof(int));
+for (int i = 0; i < n; i++) arr[i] = i;
+free(arr);</code></pre>
+                    </div>
+                </div>
+                <div class="pattern-card">
+                    <h4>Grow Array (realloc)</h4>
+                    <div class="code-example">
+                        <pre><code>int *arr = malloc(10 * sizeof(int));
+int *temp = realloc(arr, 20 * sizeof(int));
+if (temp) arr = temp;
+else { free(arr); exit(1); }</code></pre>
+                    </div>
+                </div>
+                <div class="pattern-card">
+                    <h4>Array of Pointers</h4>
+                    <div class="code-example">
+                        <pre><code>char *names[] = {"Alice", "Bob", "Eve"};
+char **p = names;
+printf("%s", *p++);  // prints "Alice", then "Bob"</code></pre>
+                    </div>
+                </div>
+                <div class="pattern-card">
+                    <h4>Pass by Pointer</h4>
+                    <div class="code-example">
+                        <pre><code>void swap(int *a, int *b) {
+    int t = *a; *a = *b; *b = t;
+}
+int x = 1, y = 2;
+swap(&amp;x, &amp;y);  // x=2, y=1</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Built with ♥ for learning C pointers</p>
+    </footer>
+
+    <script>
+        function switchTab(tabName) {
+            // Remove active from all tabs and buttons
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            
+            // Activate selected
+            document.getElementById('tab-' + tabName).classList.add('active');
+            document.querySelector(`.tab-btn[data-tab="${tabName}"]`).classList.add('active');
+        }
+
+        // Animate elements on scroll (simple intersection observer)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.content-section, .content-block').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
